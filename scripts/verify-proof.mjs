@@ -155,8 +155,8 @@ async function viaZcashExplorer(txid) {
 async function viaZecBlock(txid) {
   const url = `https://api.zecblock.com/v1/transactions/${txid}`;
   const r = await fetchJson(url);
-  if (!r.ok && r.status !== 404) return { error: `zecblock: ${r.error}` };
-  const tx = r.ok && r.json && r.json.data;
+  if (!r.ok) return { error: `zecblock: ${r.error}` };
+  const tx = r.json && r.json.data;
   if (!tx || tx.txid !== txid) {
     return { found: false, mined: false, blockHeight: null, confirmations: null, shielded: null, shieldedNote: "not indexed by zecblock", source: "zecblock" };
   }
